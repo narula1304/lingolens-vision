@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+torch
+torchvision
+mediapipe==0.10.14
+pillow
+numpy<2
+python-multipart 
