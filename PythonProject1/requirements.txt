@@ -6,3 +6,7 @@ mediapipe==0.10.14
 pillow
 numpy<2
 python-multipart 
+gtts
+google-generativeai
+python-dotenv
+protobuf<5
