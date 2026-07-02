@@ -7,6 +7,12 @@ from PIL import Image
 import io
 import os
 
+# Render Free Tier Memory Optimizations
+torch.set_grad_enabled(False)
+torch.set_num_threads(1)
+cv2.setNumThreads(1)
+cv2.ocl.setUseOpenCL(False)
+
 # Globals to hold model and transform
 model = None
 class_names = []
