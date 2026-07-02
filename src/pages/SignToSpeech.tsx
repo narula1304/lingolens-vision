@@ -173,7 +173,7 @@ function updatePrediction(predictedClass: string | null, confidence: number) {
       formData.append("file", file);
 
       try {
-        const response = await fetch(`${API_URL}/predict/speech/`, {
+        const response = await fetch(`${API_URL}/predict`, {
           method: "POST",
           body: formData,
         });
@@ -189,8 +189,6 @@ function updatePrediction(predictedClass: string | null, confidence: number) {
 
         setPredictedClass(result.prediction);
         setConfidence(confidencePercentage);
-        setFormingSentence(result.forming_sentence)
-
         const newDetection: DetectionResult = {
           text: result.prediction,
           confidence: confidencePercentage,
@@ -234,13 +232,6 @@ function updatePrediction(predictedClass: string | null, confidence: number) {
 
   
   const handleBackspace = async() => {
-    await fetch(`${API_URL}/backspace/`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ sentence: formingSentence }),
-    });
     setWordsDisplay((prev) => prev.slice(0, -1));
     setFormingSentence((prev) => prev.slice(0, -1));
   };
@@ -248,13 +239,7 @@ function updatePrediction(predictedClass: string | null, confidence: number) {
  
 
   const clearFormingSentence = async () => {
-    await fetch(`${API_URL}/clear/`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ sentence: formingSentence }),
-    });
+    setWordsDisplay([]);
     // Clear local state
     setFormingSentence([]);
   }
@@ -276,6 +261,7 @@ function updatePrediction(predictedClass: string | null, confidence: number) {
         tense,
         sentenceType,
         language,
+        sentence: formingSentence,
       }),
     });
 
