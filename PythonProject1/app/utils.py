@@ -48,6 +48,10 @@ def setup_model():
 def predict_from_image(image_bytes):
     global model, class_names, transform
 
+    if model is None:
+        setup_model()
+
+
     np_img = np.frombuffer(image_bytes, np.uint8)
     frame = cv2.imdecode(np_img, cv2.IMREAD_COLOR)
     image_rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)

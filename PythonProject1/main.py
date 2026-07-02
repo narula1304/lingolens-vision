@@ -46,10 +46,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ✅ Load model & dependencies at startup
-@app.on_event("startup")
-async def load_model():
-    setup_model()
+
 
 @app.get("/")
 def root():
