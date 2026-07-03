@@ -128,7 +128,7 @@ const TextToImage = () => {
   }, []);
 
   const sendFrameToBackend = useCallback(async () => {
-  if (!isDetecting || !videoRef.current) return;
+  if (!videoRef.current) return;
 
   const video = videoRef.current;
 
@@ -182,9 +182,9 @@ const TextToImage = () => {
     } catch (err) {
       console.error("Error:", err);
       toast.error("Backend not reachable");
-    }
-  }, "image/jpeg");
-}, [isDetecting]);
+      }
+    }, "image/jpeg");
+  }, []);
 
   const startDetection = useCallback(() => {
 

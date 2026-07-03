@@ -148,7 +148,7 @@ function updatePrediction(predictedClass: string | null, confidence: number) {
   }, []);
 
   const sendFrameToBackend = useCallback(async () => {
-    if (!isDetecting || !videoRef.current) return;
+    if (!videoRef.current) return;
 
     const video = videoRef.current;
     const canvas = document.createElement("canvas");
@@ -206,7 +206,7 @@ function updatePrediction(predictedClass: string | null, confidence: number) {
         toast.error("Backend not reachable");
       }
     }, "image/jpeg");
-  }, [isDetecting]);
+  }, []);
 
   const startDetection = useCallback(() => {
     if (!isCamera) return toast.error("Start camera first.");
