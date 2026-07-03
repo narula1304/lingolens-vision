@@ -32,7 +32,7 @@ origins = [
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,         # ✅ Allow only your frontend origin
+    allow_origins=["*"],         # ✅ Allow all frontend origins to prevent CORS errors
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
