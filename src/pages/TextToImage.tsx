@@ -154,7 +154,7 @@ const TextToImage = () => {
     formData.append("file", file);
 
     try {
-      const response = await fetch(`${API_URL}/predict/speech/`, {
+      const response = await fetch(`${API_URL}/predict`, {
         method: "POST",
         body: formData,
       });

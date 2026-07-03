@@ -3,22 +3,14 @@ from fastapi.responses import JSONResponse, Response
 import uvicorn
 from starlette.middleware.cors import CORSMiddleware
 import os
-import tempfile
-from gtts import gTTS
-from fastapi.responses import FileResponse
 from pydantic import BaseModel
-import google.generativeai as genai
+from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 
 load_dotenv() # Load variables from .env file
 
-from app.utils import setup_model, predict_from_image
-
 # ✅ Initialize FastAPI app
 app = FastAPI()
-
-# ✅ Configure Google Gemini API Key
-genai.configure(api_key=os.environ.get("GEMINI_API_KEY", ""))
 
 class SpeakRequest(BaseModel):
     sentence: str
@@ -59,6 +51,7 @@ def health_check():
 # ✅ Inference endpoint
 @app.post("/predict")
 async def predict(file: UploadFile = File(...)):
+    from app.utils import predict_from_image
     image_data = await file.read()
     prediction, confidence = predict_from_image(image_data)
 
@@ -70,6 +63,8 @@ async def predict(file: UploadFile = File(...)):
 @app.post("/speak/")
 async def speak(request: SpeakRequest):
     try:
+        from gtts import gTTS
+        import tempfile
         tts = gTTS(text=request.sentence, lang=request.language)
         
         # Create a temporary file
@@ -84,6 +79,9 @@ async def speak(request: SpeakRequest):
 @app.post("/refine/")
 async def refine(request: RefineRequest):
     try:
+        import google.generativeai as genai
+        genai.configure(api_key=os.environ.get("GEMINI_API_KEY", ""))
+        
         raw_sentence = " ".join(request.sentence)
         
         if not os.environ.get("GEMINI_API_KEY"):
